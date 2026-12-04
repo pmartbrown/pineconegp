@@ -26,6 +26,14 @@ nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:
 .menu{display:none}
 .menu summary{list-style:none;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--pine)}
 .menu summary::-webkit-details-marker{display:none}
+/* phone menu open: label crossfades MENU -> CLOSE; soft layer dims the page, tap it to close */
+.menu summary{display:grid}
+.menu summary .lb{grid-area:1/1;text-align:center;transition:opacity .18s ease}
+.menu summary .lb+.lb,.menu[open] summary .lb{opacity:0}
+.menu[open] summary .lb+.lb{opacity:1}
+.menu[open] summary::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(15,42,34,.38);animation:menudim .18s ease}
+@keyframes menudim{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.menu summary .lb{transition:none}.menu[open] summary::before{animation:none}}
 .menu .panel{position:absolute;right:var(--pad);left:var(--pad);top:84px;background:var(--fog);border:1px solid var(--rule);box-shadow:0 18px 40px rgba(15,42,34,.15);padding:10px 22px;display:flex;flex-direction:column}
 .menu .panel a{padding:14px 0;border-bottom:1px solid var(--rule);font-size:16px}
 .menu .panel a:last-child{border-bottom:0;font-weight:600}
