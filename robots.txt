@@ -1,3 +1,59 @@
+# Pinecone Capital, LLC: public pages are open to search engines and AI tools.
+# /api/ (form endpoint) and /infra/ (worker source, not public) are excluded.
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /infra/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /infra/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /infra/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /infra/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /infra/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /infra/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /infra/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /infra/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /infra/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /infra/
+
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /infra/
+
 Sitemap: https://pineconegp.com/sitemap.xml
